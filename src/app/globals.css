@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta Órbita Polar */
+  --polar-night: #101d33;
+  --polar-deep: #0b1526;
+  --polar-surface: #253752;
+  --polar-surface-elevated: #2c4160;
+  --polar-input: #31455f;
+  --polar-border: rgba(169, 206, 218, 0.22);
+  --polar-border-strong: rgba(210, 180, 126, 0.42);
+
+  --postal-ivory: #fff4e1;
+  --postal-ivory-soft: #f5e8cf;
+  --star-gold: #d2b47e;
+  --star-gold-hover: #dfc594;
+  --ice-blue: #a9ceda;
+
+  /* Texto y semántica */
+  --text-primary: #fff4e1;
+  --text-secondary: #c7d3e3;
+  --text-placeholder: #b4c3d6;
+  --postal-ink: #203048;
+  --postal-ink-muted: #46556b;
+  --postal-label: #75522c;
+
+  /* Acentos navideños reservados para borde postal y lacre */
+  --rojo-oscuro: #6b0f1a;
+  --verde-pino: #11362a;
+  --dorado-postal: #a67c2e;
+  --dorado-postal-claro: #d4af57;
+
+  /* Alertas accesibles sobre superficie azul oscura */
+  --error-surface: #421a26;
+  --error-border: #e58d99;
+  --error-text: #ffd9de;
+}
+
+@layer base {
+  html {
+    background-color: var(--polar-night);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--polar-night);
+    color: var(--text-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background-image:
+      radial-gradient(
+        ellipse 85% 50% at 50% -10%,
+        rgba(169, 206, 218, 0.11) 0%,
+        transparent 62%
+      ),
+      radial-gradient(
+        circle at 15% 28%,
+        rgba(37, 55, 82, 0.55) 0%,
+        transparent 46%
+      ),
+      radial-gradient(
+        circle at 85% 75%,
+        rgba(210, 180, 126, 0.06) 0%,
+        transparent 42%
+      ),
+      linear-gradient(180deg, #0e1a2f 0%, #101d33 48%, #0c172a 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  /* Mantener autofill legible en campos oscuros */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--postal-ivory);
+    -webkit-box-shadow: 0 0 0 1000px var(--polar-input) inset;
+    caret-color: var(--postal-ivory);
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+/* Tipografía editorial, postal y manuscrita con fallbacks locales seguros */
+.font-editorial {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    Cambria, serif;
+}
+
+.font-postal {
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+}
+
+.font-carta-cuerpo {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    Palatino, serif;
+}
+
+.font-manuscrita {
+  font-family: "Segoe Script", "Lucida Handwriting", "Apple Chancery",
+    "Brush Script MT", "Snell Roundhand", "URW Chancery L", Georgia, cursive;
+}
+
+/* Superficie de panel azul profundo */
+.panel-polar {
+  background-color: var(--polar-surface);
+  border: 1px solid var(--polar-border);
+  box-shadow:
+    0 22px 48px -20px rgba(4, 10, 22, 0.72),
+    0 1px 0 0 rgba(255, 244, 225, 0.06) inset;
+}
+
+/* Superficie marfil de la postal protagonista */
+.papel-postal {
+  background-color: var(--postal-ivory);
+  background-image:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 252, 245, 0.85),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 68%,
+      rgba(117, 82, 44, 0.07) 100%
+    );
+  color: var(--postal-ink);
+}
+
+.borde-sello-postal-inner {
+  border: 2px solid rgba(107, 15, 26, 0.24);
+  box-shadow:
+    inset 0 0 0 4px var(--postal-ivory),
+    inset 0 0 0 5px rgba(166, 124, 46, 0.45);
+}
+
+/* Borde perforado postal clásico con acentos vino oscuro, dorado y verde pino */
+.borde-postal {
+  padding: 10px;
+  background-color: var(--postal-ivory);
+  background-image:
+    /* Perforaciones circulares en los bordes integradas al panel azul */
+    radial-gradient(circle at 10px 0px, #253752 4.5px, transparent 5px),
+    radial-gradient(circle at 10px 100%, #253752 4.5px, transparent 5px),
+    radial-gradient(circle at 0px 10px, #253752 4.5px, transparent 5px),
+    radial-gradient(circle at 100% 10px, #253752 4.5px, transparent 5px),
+    /* Franja clásica rojo oscuro, dorado y verde pino */
+    repeating-linear-gradient(
+      -45deg,
+      #6b0f1a 0px,
+      #6b0f1a 11px,
+      #fff4e1 11px,
+      #fff4e1 18px,
+      #a67c2e 18px,
+      #a67c2e 25px,
+      #fff4e1 25px,
+      #fff4e1 32px,
+      #11362a 32px,
+      #11362a 43px,
+      #fff4e1 43px,
+      #fff4e1 50px
+    );
+  background-size: 20px 100%, 20px 100%, 100% 20px, 100% 20px, auto;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y, repeat;
+  background-position: top left, bottom left, top left, top right, center;
+}
+
+.matasellos-postal {
+  border: 2px double rgba(107, 15, 26, 0.72);
+  color: rgba(107, 15, 26, 0.88);
+  transform: rotate(-10deg);
+}
+
+/* Sello de lacre circular navideño */
+.sello-lacre {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #8f1d2b 0%,
+    #6b0f1a 60%,
+    #4c0a12 100%
+  );
+  box-shadow:
+    inset 0 1px 2px rgba(255, 244, 225, 0.25),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(32, 48, 72, 0.28);
+}
+
+/* Foco visible accesible sobre fondos oscuros */
+.focus-polar:focus-visible {
+  outline: 2px solid var(--ice-blue);
+  outline-offset: 2px;
+}
+
+/* Animación sutil de aparición de la postal */
+@keyframes postal-entrada {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animacion-postal-entrada {
+  animation: postal-entrada 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Animación sutil del sobre suspendido durante el envío */
+@keyframes sobre-flotar {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(2deg);
+  }
+}
+
+.animacion-sobre-envio {
+  animation: sobre-flotar 1.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Titileo muy suave para estrellas seleccionadas */
+@keyframes estrella-brillo {
+  0%,
+  100% {
+    opacity: var(--star-opacity, 0.45);
+  }
+  50% {
+    opacity: calc(var(--star-opacity, 0.45) * 0.45);
+  }
+}
+
+.estrella-polar {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: var(--star-opacity, 0.45);
+}
+
+.estrella-polar-titila {
+  animation: estrella-brillo 6s ease-in-out infinite;
+}
+
+/* Nieve ligera preservada de la versión anterior */
+.copo-nieve {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background-color: rgba(255, 248, 236, 0.85);
+  opacity: var(--copo-opacity, 0.25);
+  will-change: transform;
+  animation-name: nieve-caer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes nieve-caer {
+  0% {
+    transform: translate3d(0, -4vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--copo-drift, 14px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0);
+  }
+}
+
+/* Respeto estricto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .copo-nieve {
+    animation: none;
+    display: none;
+  }
+
+  .estrella-polar-titila {
+    animation: none;
+  }
+
+  .animacion-postal-entrada,
+  .animacion-sobre-envio {
+    animation: none;
+  }
+}
